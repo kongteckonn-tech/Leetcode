@@ -1,0 +1,83 @@
+/*
+Pattern:
+- Min Heap (Priority Queue)
+- Top K Elements
+- Heap Size Optimization
+
+Approach:
+- Use a Min Heap to maintain the largest K elements.
+- Push every element into the Min Heap.
+- If heap size exceeds K, remove the smallest element using pop().
+- The heap top represents the Kth largest element.
+- For add(val), insert the new value and maintain heap size K.
+
+Key Insight:
+- Min Heap keeps the smallest element at the top.
+- By maintaining only the largest K elements, the smallest element in the heap is the Kth largest overall.
+- No need to sort the entire array.
+- Heap size should not exceed K.
+
+Example:
+- k = 3
+- nums = [4, 5, 8, 2]
+
+Initial Heap:
+- [4, 5, 8]
+- Heap top = 4 (3rd largest)
+
+add(1):
+- Push 1
+- Pop the smallest element (1)
+- Heap top = 4
+
+Takeaway:
+- Use Min Heap when finding the Kth largest element.
+- Maintain only Top K elements instead of sorting all elements.
+- priority_queue<int, vector<int>, greater<int>> creates a Min Heap.
+- priority_queue<int, vector<int>, less<int>> creates a Max Heap.
+- Check heap size and edge cases carefully.
+- Avoid unnecessary variables when heap.size() can provide the required information.
+
+Complexity:
+- Constructor: O(n log k)
+- add(): O(log k)
+- Space: O(k)
+*/
+class KthLargest {
+private:
+    priority_queue<int, vector<int>, greater<int>> arr;
+    int left = 0;
+public:
+    KthLargest(){}
+    KthLargest(int k, vector<int>& nums) {
+        for (int num : nums){
+            arr.push(num);
+            if (arr.size() > k)
+                arr.pop();
+        }
+        if (k > arr.size()) left = k - arr.size();
+    }
+    
+    int add(int val) {
+        if (left != 0){
+            arr.push(val);
+            left--;
+        }
+        else {
+            arr.push(val);
+            arr.pop();
+        }
+        return arr.top();
+    }
+};
+
+/**
+ * Your KthLargest object will be instantiated and called as such:
+ * KthLargest* obj = new KthLargest(k, nums);
+ * int param_1 = obj->add(val);
+ */
+/**
+ * Your KthLargest object will be instantiated and called as such:
+ * KthLargest* obj = new KthLargest(k, nums);
+ * int param_1 = obj->add(val);
+ */
