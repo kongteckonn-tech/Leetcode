@@ -44,4 +44,8 @@ SELECT * FROM *table_name* LIMIT 5;
 WHERE *condition1* AND *condition2*
 WHERE *condition1* OR *condition2*
 
-
+2. **AS**:
+- Column alias
+SELECT *column_name* AS *new name* FROM *table name*;
+- Table alias
+SELECT *s.name*, *s.age* FORM *Student* AS *s*;
