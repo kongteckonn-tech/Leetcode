@@ -62,10 +62,13 @@ SELECT * FROM *table1*
 LEFT / INNER / RIGHT JOIN *table2* ON *conditions*;
 
 1. *table1* LEFT JOIN *table2* ON *condition*
+
 ![LEFT JOIN](images/LEFT_JOIN.png)
 
 2. *table1* RIGHT JOIN *table2* ON *condition*
+
 ![RIGHT JOIN](images/RIGHT_JOIN.png)
 
 3. *table1* INNER JOIN *table2* ON *condition*
+
 ![INNER JOIN](images/INNER_JOIN.png)
