@@ -49,3 +49,9 @@ WHERE *condition1* OR *condition2*
 SELECT *column_name* AS *new name* FROM *table name*;
 - Table alias
 SELECT *s.name*, *s.age* FORM *Student* AS *s*;
+
+3. **String Length**:
+- counts in bytes
+LENGTH(*string / varchar*)
+- counts in characters
+CHAR_LENGTH(*string / varchar*)
