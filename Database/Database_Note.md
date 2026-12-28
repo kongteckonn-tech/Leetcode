@@ -1,6 +1,6 @@
 # SQL Notes
 
-## Syntax
+## Output Syntax
 1. **SELECT**:
 SELECT *column1*, *column2*, ...
 FROM *table name*;
@@ -17,7 +17,10 @@ SELECT * FROM *table name* ORDER BY *column* (ASC / DESC);
 
 5. **GROUP BY**:
 - display non-duplicated column
-SELECT *column1* COUNT(*) FROM *table name* GROUP BY *column1*;
+- Groups rows with the same value.
+- Commonly used with aggregate functions (COUNT, SUM, AVG, MAX, MIN).
+- Can display unique group values and calculate totals.
+SELECT *column1*, COUNT(*) AS total FROM *table_name* GROUP BY *column1*;
 
 6. **COUNT(*)**:
 - counts the total number of rows in a group
@@ -28,6 +31,12 @@ SELECT *column1*, COUNT(*) FROM *table_name* GROUP BY *column1* HAVING COUNT(*) 
 
 8. **LIMITS**:
 SELECT * FROM *table_name* LIMIT 5;
+
+## Input Syntax
+
+1. **INSERT**:
+INSERT INTO *table name* (*column1, column2, ...*)
+VALUES (*value1, value2, ...*);
 
 ## SQL Execution Order
 1. FROM
@@ -56,6 +65,11 @@ LENGTH(*string / varchar*)
 - counts in characters
 CHAR_LENGTH(*string / varchar*)
 
+4. **Date Different**:
+- calculate different between two dates
+datediff(date1, date2)
+- return value is in days
+
 ## JOIN
 
 SELECT * FROM *table1*
@@ -72,3 +86,9 @@ LEFT / INNER / RIGHT JOIN *table2* ON *conditions*;
 3. *table1* INNER JOIN *table2* ON *condition*
 
 ![INNER JOIN](images/INNER_JOIN.png)
+
+4. Self JOIN
+SELECT *columns* FROM *table_name* AS *t1*
+JOIN *table_name* AS *t2* ON *t1.column* = *t2.column*;
+- t1 and t2 are aliases for the same table.
+- Used to compare or match rows within that table.
